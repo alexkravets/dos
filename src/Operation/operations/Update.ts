@@ -11,8 +11,8 @@ type UpdateQuery = {
  * an update does not require, the way the operation does at runtime.
  */
 type UpdateMutation<ComponentType extends OperationComponent> =
-  ComponentType['mutationSchema'] extends { pure(id?: string): infer Pured }
-    ? Pured
+  ComponentType['mutationSchema'] extends { pure(id?: string): unknown }
+    ? ReturnType<ComponentType['mutationSchema']['pure']>
     : null;
 
 type UpdateOperationClass<ComponentType extends OperationComponent> = OperationClass<{
