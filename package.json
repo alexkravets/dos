@@ -25,7 +25,8 @@
   },
   "scripts": {
     "start": "npx http example/index.ts",
-    "test": "eslint --fix src/ example/ && jest --coverage",
+    "test": "eslint --fix src/ example/ && npm run typecheck && jest --coverage",
+    "typecheck": "tsc -p tsconfig.check.json",
     "prebuild": "rimraf dist",
     "build": "tsc",
     "prepare": "npm run build",
