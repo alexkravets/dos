@@ -60,8 +60,6 @@ export type OperationComponent = {
   mutationSchema?: unknown;
 };
 
-declare const contributed: unique symbol;
-
 /**
  * A class an operation function returns: the operation, carrying what that
  * function contributes to the query and mutation.
@@ -69,13 +67,16 @@ declare const contributed: unique symbol;
  * The contribution is held apart from `query` and `mutation` themselves, so
  * that an operation stays free to declare either as it needs, which narrowing
  * the statics directly would prevent.
+ *
+ * It exists in types only, under a plain name rather than a symbol, so that
+ * declarations generated for operations outside of this package can name it.
  */
 export type OperationClass<Contributed = object> = typeof Operation & {
-  readonly [contributed]?: Contributed;
+  readonly __contributed?: Contributed;
 };
 
 /** Returns what an operation function contributed to a class. */
-type Contribution<T> = T extends { [contributed]?: infer C } ? C : object;
+type Contribution<T> = T extends { __contributed?: infer C } ? C : object;
 
 /** Returns the query an operation is described by, its own or the contributed one. */
 type EffectiveQuery<T extends { query: unknown }> =
