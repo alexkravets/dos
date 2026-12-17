@@ -6,15 +6,14 @@ import { OpenAPIV2 } from 'openapi-types';
 const validateSpec = (specJson: string): OpenAPIV2.Document => {
   const spec = JSON.parse(specJson);
 
-  const validator = new ZSchema({ ignoreUnknownFormats: true });
-  const isValid = validator.validate(spec, { ...jsonSchema, id: 'Spec' });
+  const validator = ZSchema.create({ ignoreUnknownFormats: true, safe: true });
+  const { valid: isValid, err } = validator.validate(spec, { ...jsonSchema, id: 'Spec' });
 
   if (isValid) {
     return spec;
   }
 
-  const validationErrors = validator.getLastErrors();
-  const errorsJson = JSON.stringify(validationErrors, null, 2);
+  const errorsJson = JSON.stringify(err!.details, null, 2);
 
   throw new Error(`Service spec validation failed: ${errorsJson}\nService spec: ${specJson}`);
 };
